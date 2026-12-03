@@ -1,4 +1,4 @@
-/* PokéBonk 异色地图图鉴 v35：常规路线与非常规目标说明（Jon） */
+/* PokéBonk 异色地图图鉴 v36：第五赛季（第三世代 mx7qzwl1）全图鉴 14 图筛选与路线说明（Jon） */
 (function () {
   'use strict';
   if (window.__pbExplorerV35) return;
@@ -28,7 +28,7 @@
     if (category === 'special') return isClassic
       ? '本家族仅有地图级特殊来源；当前已核对的 classicPool 常规候选没有本家族，地图特殊出没本身不增加经典资格。其他独立获取方式未核实。'
       : '不在常规敌人候选池；符合当前游戏规则时可通过地图特殊来源参与普通自然异色候选。';
-    return '当前图鉴覆盖的10张地图的常规及特殊来源均未记录此家族，无法据此推荐自然刷闪路线；不代表其他获取方式或后续版本绝对不存在。';
+    return '当前图鉴覆盖的14张地图的常规及特殊来源均未记录此家族，无法据此推荐自然刷闪路线；不代表其他获取方式或后续版本绝对不存在。';
   }
   function detailExceptional(p, category) {
     $('detailTitle').textContent = p.name + ' · #' + p.id;
@@ -51,7 +51,7 @@
       + '<div class="name">' + escap(p.name) + '<small>#' + p.id + '</small></div>'
       + '<div class="tags"><span class="tag exceptionalTag">' + escap(tag) + '</span>'
       + (owned[state.variant].has(p.id) ? '<span class="tag old">✓ 已收集</span>' : '') + '</div>'
-      + '<div class="loc">' + escap(explain(p, category)) + '<span class="exceptionalLocations">' + escap(special ? specialMaps(p).map(mapName).join(' · ') : '当前10张地图均无常规或特殊自然来源记录') + '</span></div>';
+      + '<div class="loc">' + escap(explain(p, category)) + '<span class="exceptionalLocations">' + escap(special ? specialMaps(p).map(mapName).join(' · ') : '当前14张地图均无常规或特殊自然来源记录') + '</span></div>';
     el.onclick = () => {
       if (state.mark) {
         const set = owned[state.variant];
@@ -191,7 +191,7 @@
       state.variant === 'classic' ? '地图特殊物种的存在，不代表 classicPool 有对应自然经典候选。' : '这些家族不在常规敌人候选中，普通异色可由符合条件的地图特殊池产生；地图级来源不证明具体楼层。',
       special, 'special');
     addSection('当前图鉴未发现自然路线的目标',
-      '当前10张地图常规及特殊来源均未收录；这组为全局解释，不随具体地图／楼层筛选隐藏，其他获取方式待核实。',
+      '当前14张地图常规及特殊来源均未收录；这组为全局解释，不随具体地图／楼层筛选隐藏，其他获取方式待核实。',
       missing, 'none');
   };
   render();
