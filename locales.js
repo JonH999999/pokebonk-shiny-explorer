@@ -2,10 +2,7 @@
 window.PB_TEXT = {
   creditTitle: ["这份图鉴免费使用","Free for every trainer","Gratis para todos"],
   creditIntro: ["我是 Jon H，平时喜欢玩 PokéBonk，利用业余时间做了这份非官方图鉴。所有功能都免费，遇到收费请不要付款。","I’m Jon H. I made this unofficial PokéBonk guide in my spare time because I love the game. Every feature is free. If someone asks you to pay for access, please don’t.","Soy Jon H. Hice esta guía no oficial en mi tiempo libre porque me encanta PokéBonk. Todas las funciones son gratuitas. Si alguien te pide dinero para acceder, no pagues."],
-  creditShare: ["欢迎分享原站链接。转载图文请保留作者、攻略来源和原链接，请勿冒名发布或用于牟利。","Feel free to share the link. If you repost screenshots or tips, please include the credits and link below. Please don’t use it for profit or pass it off as your own.","¡Comparte el enlace! Si publicas capturas o consejos, incluye los créditos y el enlace de abajo. No uses la guía con fines comerciales ni la presentes como propia."],
-  creditCopy: ["复制署名和链接","Copy credits and link","Copiar créditos y enlace"],
-  creditCopied: ["已复制","Copied","Copiado"],
-  creditSelect: ["请选择下方文字复制","Select the text below to copy it","Selecciona el texto de abajo para copiarlo"],
+  creditShare: ["欢迎分享原站链接。转载图文请保留作者、攻略来源和原链接，请勿冒名发布或用于牟利。","Feel free to share the link. If you repost screenshots or tips, please credit Jon H and CNPO and link back to this site. Please don’t use it for profit or pass it off as your own.","¡Comparte el enlace! Si publicas capturas o consejos, menciona a Jon H y a CNPO e incluye el enlace a esta página. No uses la guía con fines comerciales ni la presentes como propia."],
   creditEnter: ["进入图鉴","Open the Pokédex","Abrir la Pokédex"],
   creditInfo: ["关于图鉴与转载说明","About this guide and sharing","Sobre la guía y cómo compartirla"],
   dexPrevious: ["上一只宝可梦","Previous Pokémon","Pokémon anterior"],

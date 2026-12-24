@@ -415,13 +415,10 @@ function render(){
 }
 
 const sheet=$('sheet');
-// The shared URL must never include a player's query string, filters or collection code.
-const publicAtlas='https://jonh999999.github.io/pokebonk-shiny-explorer/';
 const creditDialog=$('creditWelcome');
 function showCredit(){
  if(creditDialog.open)return;
  const line=t('author')+' Jon H · '+t('sourceName')+' CNPO';
- const shareText='PokéBonk · '+t('shinyAtlas')+'\n'+line+'\n'+publicAtlas;
  creditDialog.innerHTML=`<div class="welcomeArt" aria-hidden="true">
      <img class="welcomeField" src="${document.querySelector('.field').currentSrc||document.querySelector('.field').src}" alt="">
      ${[1,4,7].map(id=>sprite(id)).join('')}
@@ -431,25 +428,12 @@ function showCredit(){
      <h2 id="creditHeading" tabindex="-1" autofocus>${t('creditTitle')}</h2>
      <p id="creditIntro">${t('creditIntro')}</p>
      <p id="creditShare">${t('creditShare')}</p>
-     <div class="creditBox"><strong>${line}</strong>
-       <button type="button" id="creditCopy" aria-live="polite">${icon('library')}${t('creditCopy')}</button>
-       <textarea readonly hidden aria-label="${t('creditCopy')}"></textarea>
-     </div>
+     <div class="creditBox"><strong>${line}</strong></div>
      <button type="button" id="creditAccept">${t(sheet.open?'close':'creditEnter')}</button>
    </div>`;
  const close=()=>creditDialog.close();
  $('creditClose').onclick=close;
  $('creditAccept').onclick=close;
- $('creditCopy').onclick=async e=>{
-   const b=e.currentTarget;
-   try{
-     await navigator.clipboard.writeText(shareText);
-     b.innerHTML=icon('check')+t('creditCopied');
-   }catch{
-     const box=b.nextElementSibling;
-     b.textContent=t('creditSelect');box.value=shareText;box.hidden=false;box.focus();box.select();
-   }
- };
  creditDialog.showModal();
  creditDialog.scrollTop=0;
 }

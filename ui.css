@@ -875,15 +875,10 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
 .welcomeText{padding:12px 24px 23px}
 .welcomeText h2{outline:none;justify-content:center;text-align:center;color:var(--ink);font-size:24px;font-weight:700;line-height:1.25}
 .welcomeText p{font-size:14px;line-height:1.55;margin-block:12px}
-.creditBox{background:var(--paper);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:11px 8px 6px}
-.creditBox strong{font-size:14px}
-#creditCopy,.creditLink{color:var(--deep);font-size:13px;font-weight:600}
-#creditCopy{min-height:32px}
-#creditCopy svg{width:16px}
-.creditBox textarea{font:12px/1.4 var(--face);width:98%;height:76px;color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+.creditBox{text-align:center;padding:12px 8px;border-radius:12px;background:var(--paper);font-size:14px}
+.creditLink{color:var(--deep);font-size:13px;font-weight:600}
 #creditAccept{width:100%;min-height:45px;font-size:15px;font-weight:700;color:white;background:var(--filled,var(--accent));border-radius:12px;margin-top:15px}
 #creditAccept:hover{filter:brightness(1.08)}
-#creditCopy:hover{text-decoration:underline}
 @media(max-width:440px),(max-height:700px){
  .welcomeArt{height:85px;--size:47px}
  .welcomeText{padding:9px 17px 17px}
