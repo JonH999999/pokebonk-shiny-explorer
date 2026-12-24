@@ -92,4 +92,22 @@
 <script src="battle-forms.js"></script>
 <script src="appearances.js"></script>
 <script src="preview.js"></script>
+<!-- PokéBonk public Web Analytics site tag. Load after collection import. -->
+<script>
+(()=>{
+ const siteTag='ecd1bb9925c249309567ead17970c656';
+ if(location.origin!=='https://jonh999999.github.io'||
+    !/^\/pokebonk-shiny-explorer\/(?:index\.html)?$/.test(location.pathname)||
+    (typeof hasSyncFragment!=='undefined'&&hasSyncFragment)||
+    new URLSearchParams(location.search).has('sync')||location.hash.startsWith('#sync=')||
+    !/^[a-f0-9]{32}$/i.test(siteTag))return;
+ const beacon=document.createElement('script');
+ beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+ beacon.type='module';
+ beacon.async=true;
+ beacon.referrerPolicy='no-referrer';
+ beacon.dataset.cfBeacon=JSON.stringify({token:siteTag,spa:false});
+ document.head.appendChild(beacon);
+})();
+</script>
 </body></html>
