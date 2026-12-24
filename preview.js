@@ -548,7 +548,7 @@ function statRadar(stats){
    ${points.map(([x,y],i)=>`<circle${stats[radarAxes[i]]>radarLimit?' class="over"':''} cx="${x}" cy="${y}" r="4.1"/>`).join('')}
  </svg>`;
 }
-function statPanel(p,expanded=false){
+function statPanel(p,expanded=true){
  const family=group(p),hasForms=family.length>1;
  // Reserve only the extra vertical space needed by HP and Speed. The hexagon stays the same size.
  const extra=k=>Math.max(0,p.stats[k]/radarLimit-1)*radarRadius/200;
