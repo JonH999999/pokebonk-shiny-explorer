@@ -1,10 +1,10 @@
-// Core extracted from 网页图鉴-无插件导入实测页.html. v1 contains collection IDs only.
+// Core extracted from 网页图鉴-无插件导入实测页.html. v2 adds capture order to v1's ID lists.
 // Integration changes: stricter input and origin checks, offline fallback, QR format coordinates.
 (() => {
   'use strict';
   const MAX_DEX = 386;
   const BYTE_LEN = Math.ceil(MAX_DEX / 8);
-  function sanitizeIds(arr) {
+  function sanitizeIds(arr, keepOrder = false) {
     if (!Array.isArray(arr)) throw new Error('清单格式有误');
     const seen = new Set();
     for (let i = 0; i < arr.length; i++) {
@@ -13,7 +13,7 @@
       if (!Number.isSafeInteger(n) || n < 1 || n > MAX_DEX) throw new Error('编号超出图鉴范围');
       if (Number.isInteger(n) && n >= 1 && n <= MAX_DEX) seen.add(n);
     }
-    return [...seen].sort((a, b) => a - b);
+    return keepOrder ? [...seen] : [...seen].sort((a, b) => a - b);
   }
 
   function bytesToBase64Url(bytes) {
@@ -66,18 +66,42 @@
     return out;
   }
 
-  function encodeSyncCode(normal, classic) {
-    return 'v1.' + encodeIds(normal) + '.' + encodeIds(classic);
+  // Oldest first. Two URL-safe characters per integer, including the leading count.
+  // A QR code may contain only the most recent subset of either list.
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function orderedSubset(order, owned) {
+    if (!Array.isArray(order) || order.length > owned.length) throw new Error('顺序长度有误');
+    const left = new Set(owned.map(Number));
+    for (const id of order) if (!left.delete(id)) throw new Error('顺序编号重复或不在收藏中');
+    return order;
   }
 
-  function decodeSyncCode(raw) {
-    const m = String(raw || '').match(/v1\.([A-Za-z0-9_-]*)\.([A-Za-z0-9_-]*)/);
-    if (!m) throw new Error('未找到有效的 v1 同步短码');
-    return {
-      normal: decodeIds(m[1]),
-      classic: decodeIds(m[2]),
-      code: 'v1.' + m[1] + '.' + m[2]
-    };
+  function encodeOrder(ids) {
+    const pair = n => alphabet[n >> 6] + alphabet[n & 63];
+    return pair(ids.length) + ids.map(pair).join('');
+  }
+
+  function decodeOrder(str, owned) {
+    const pair = i => alphabet.indexOf(str[i]) * 64 + alphabet.indexOf(str[i + 1]);
+    const count = pair(0);
+    if (count > MAX_DEX || str.length !== 2 + count * 2) throw new Error('顺序短码不完整');
+    return orderedSubset(Array.from({length:count}, (_,i) => pair(2 + i * 2)), owned);
+  }
+
+  function encodeSyncCode(normal, classic, recent) {
+    const bits = encodeIds(normal) + '.' + encodeIds(classic);
+    if (!recent) return 'v1.' + bits;
+    const a = orderedSubset(recent.normal ?? [], normal);
+    const b = orderedSubset(recent.classic ?? [], classic);
+    if (!a.length && !b.length) return 'v1.' + bits;
+    return 'v2.' + bits + '.' + encodeOrder(a) + '.' + encodeOrder(b);
+  }
+
+  function parseGame(data, sourceLabel) {
+    const ordered = a => a === undefined ? null : sanitizeIds(a, true);
+    const recent = {normal:ordered(data.shinies), classic:ordered(data.classics)};
+    const sorted = a => a && [...a].sort((x,y) => x-y);
+    return {normal:sorted(recent.normal), classic:sorted(recent.classic), recent, sourceLabel};
   }
 
   // =========================================================================
@@ -95,10 +119,13 @@
     if (!text) throw new Error('请先粘贴内容');
 
     // 格式 A：同步链接或短码
-    const syncMatch = !text.includes('{') && text.match(/(?:^|#sync=|\s)(v1\.[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*)(?=$|\s)/);
-    if (syncMatch && (text.includes('#sync=') || /^v1\./.test(text) || !text.includes('{'))) {
-      const dec = decodeSyncCode(syncMatch[1]);
-      return { normal: dec.normal, classic: dec.classic, sourceLabel: '同步链接 / 短码' };
+    const m = !text.includes('{') && text.match(/(?:^|#sync=|\s)(v[12])\.([A-Za-z0-9_-]{0,66})\.([A-Za-z0-9_-]{0,66})(?:\.([A-Za-z0-9_-]{2,774})\.([A-Za-z0-9_-]{2,774}))?(?=$|\s)/);
+    if (m) {
+      if ((m[1] === 'v2') !== (m[4] !== undefined)) throw new Error('短码格式无效');
+      const normal = decodeIds(m[2]), classic = decodeIds(m[3]);
+      const result = {normal, classic, sourceLabel:'同步链接 / 短码'};
+      if (m[1] === 'v2') result.recent = {normal:decodeOrder(m[4], normal), classic:decodeOrder(m[5], classic)};
+      return result;
     }
 
     // 格式 B/C/D：JSON 对象
@@ -109,22 +136,14 @@
       obj = extractJsonCandidate(text);
     }
     if (!obj || typeof obj !== 'object') {
-      throw new Error('无法识别内容格式，请粘贴游戏 profile 返回数据、图鉴 JSON 或 v1 同步短码');
+      throw new Error('无法识别内容格式，请粘贴游戏 profile 返回数据、图鉴 JSON 或同步短码');
     }
 
     if (obj.profile && typeof obj.profile === 'object' && (Array.isArray(obj.profile.shinies) || Array.isArray(obj.profile.classics))) {
-      return {
-        normal: obj.profile.shinies === undefined ? null : sanitizeIds(obj.profile.shinies),
-        classic: obj.profile.classics === undefined ? null : sanitizeIds(obj.profile.classics),
-        sourceLabel: '游戏完整 /profile 响应'
-      };
+      return parseGame(obj.profile, '游戏完整 /profile 响应');
     }
     if (Array.isArray(obj.shinies) || Array.isArray(obj.classics)) {
-      return {
-        normal: obj.shinies === undefined ? null : sanitizeIds(obj.shinies),
-        classic: obj.classics === undefined ? null : sanitizeIds(obj.classics),
-        sourceLabel: '精简 {shinies, classics} 数据'
-      };
+      return parseGame(obj, '精简 {shinies, classics} 数据');
     }
     if (Array.isArray(obj.normal) || Array.isArray(obj.classic)) {
       return {
@@ -146,34 +165,54 @@
     return 'file:local';
   }
 
-  function buildBookmarkletCode(targetUrl) {
+  function buildBookmarkletCode(targetUrl, lang='zh-CN') {
+    // Only the selected locale's fixed labels travel with the saved bookmark.
+    const labels = [
+      ['请在游戏主页点击','Use this bookmark on the game home page.','Pulsa el marcador en la página de inicio del juego.'],
+      ['请先登录游戏','Sign in to the game first.','Inicia sesión en el juego.'],
+      ['同步中…','Syncing…','Sincronizando…'],
+      ['普闪','Shiny','Variocolor'],
+      ['经闪','Classic','Clásicos'],
+      ['打开图鉴','Open guide','Abrir guía'],
+      ['复制短码','Copy code','Copiar código'],
+      ['关闭','Close','Cerrar'],
+      ['已复制，回图鉴粘贴','Copied. Paste in the guide.','Copiado. Pégalo en la guía.'],
+      ['缺少 profile','Missing game data','Faltan datos del juego'],
+      ['复制后回图鉴按 Ctrl+V','Copy and paste in the guide.','Copia el código y pégalo en la guía.'],
+      ['弹窗被拦','Pop-up blocked','Ventana emergente bloqueada'],
+      ['同步失败','Sync failed','Error al sincronizar'],
+      ['短码','Code','Código'],
+    ];
+    const column = lang==='es'?2:lang.startsWith('en')?1:0;
       const body=function(T){
-      if(location.origin!=='https://pokebonk.com'||self!==top){alert('请在游戏主页点击');return;}
+      if(location.origin!=='https://pokebonk.com'||self!==top){alert('@label0@');return;}
       var rd=function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
       var tok=(rd('pb.session')||{}).token||(rd('pb.guest')||{}).token;
-      if(!tok){alert('请先登录游戏');return;}
+      if(!tok){alert('@label1@');return;}
       var dev=rd('pb.device'),isF=/^file:/i.test(T),w=null;
-      if(!isF){try{w=window.open('about:blank','_blank');if(w)w.opener=null;if(w)w.document.body.textContent='同步中…';}catch(e){w=null;}}
+      if(!isF){try{w=window.open('about:blank','_blank');if(w)w.opener=null;if(w)w.document.body.textContent='@label2@';}catch(e){w=null;}}
       var h={Authorization:'Bearer '+tok};
       if(typeof dev==='string' && /^[\w-]{16,64}$/.test(dev))h['X-Device']=dev;
-      var enc=function(a){var b=new Uint8Array(49),i=0,n,k,e=48,o='';for(;Array.isArray(a)&& i<a.length;i++){n=+a[i];if(n>=1 && n<=386 && n===(n|0)){k=n - 1;b[k>>3]|=1<<(k & 7);}}while(e>=0 &&!b[e])e--;for(i=0;i<=e;i++)o+=String.fromCharCode(b[i]);return btoa(o).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+      var alphabet='@digits@',order='@order@';
+      var enc=function(a){var b=new Uint8Array(49),i=0,n,k,e=48,o='',ids=[];for(;i<a.length;i++){n=+a[i];if(n>=1 && n<=386 && n===(n|0)){k=n-1;if(!(b[k>>3] & (1<<(k & 7))))ids.push(n);b[k>>3]|=1<<(k & 7);}}while(e>=0 &&!b[e])e--;for(i=0;i<=e;i++)o+=String.fromCharCode(b[i]);return [btoa(o).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),order(ids)];};
       var show=function(dest,code,nc,cc,tip){
       var old=document.getElementById('pb-sync-card-demo');if(old)old.remove();
       var box=document.createElement('div');box.id='pb-sync-card-demo';
       box.style.cssText='position:fixed;top:16px;right:16px;z-index:2147483647;background:white;color:black;border:1px solid silver;border-radius:12px;padding:16px;font:14px/2 sans-serif';
-      box.innerHTML='<div>普闪 <b>'+nc+'</b> / 经闪 <b>'+cc+'</b><br>'+tip+'</div>'+(isF?'':'<a href="'+dest+'" target="_blank" rel="noopener noreferrer" style="display:block;color:blue">打开图鉴</a>')+'<button id="pbsc">复制短码</button><button id="pbsx">关闭</button>';
+      box.innerHTML='<div>@label3@ <b>'+nc+'</b> / @label4@ <b>'+cc+'</b><br>'+tip+'</div>'+(isF?'':'<a href="'+dest+'" target="_blank" rel="noopener noreferrer" style="display:block;color:blue">@label5@</a>')+'<button id="pbsc">@label6@</button><button id="pbsx">@label7@</button>';
       document.body.appendChild(box);
       document.getElementById('pbsx').onclick=function(){box.remove();};
-      document.getElementById('pbsc').onclick=function(){var bt=this;(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){bt.textContent='已复制，回图鉴粘贴';},function(){prompt('短码',code);});};
+      document.getElementById('pbsc').onclick=function(){var bt=this;(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){bt.textContent='@label8@';},function(){prompt('@label13@',code);});};
       };
       fetch('https://api.pokebonk.com/profile',{headers:h,redirect:'error',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){
-      var p=d && d.profile;if(!p||!Array.isArray(p.shinies)||!Array.isArray(p.classics))throw Error('缺少 profile');
-      var sh=Array.isArray(p.shinies)?p.shinies:[],cl=Array.isArray(p.classics)?p.classics:[],code='v1.'+enc(sh)+'.'+enc(cl),dest=T+'#sync='+code;
+      var p=d && d.profile;if(!p||!Array.isArray(p.shinies)||!Array.isArray(p.classics))throw Error('@label9@');
+      var sh=p.shinies,cl=p.classics,a=enc(sh),b=enc(cl),code=a[0]||b[0]?['v2',a[0],b[0],a[1],b[1]].join('.'):'v1..',dest=T+'#sync='+code;
       if(w &&!w.closed){try{w.location.href=dest;return;}catch(e){}}
-      show(dest,code,sh.length,cl.length,isF?'复制后回图鉴按 Ctrl+V':'弹窗被拦');
-      }).catch(function(err){if(w &&!w.closed)try{w.close();}catch(e){}alert('同步失败 '+err.message);});
+      show(dest,code,sh.length,cl.length,isF?'@label10@':'@label11@');
+      }).catch(function(err){if(w &&!w.closed)try{w.close();}catch(e){}alert('@label12@ '+err.message);});
       };
-    const compact = body.toString().replace(/\r?\n\s*/g, '');
+    const compact = body.toString().replace('@digits@',alphabet).replace("'@order@'",encodeOrder.toString()).replace(/\r?\n\s*/g, '')
+      .replace(/@label(\d+)@/g, (_,i)=>labels[i][column]);
     return 'javascript:(' + compact + ')(' + JSON.stringify(targetUrl) + ')';
   }
 

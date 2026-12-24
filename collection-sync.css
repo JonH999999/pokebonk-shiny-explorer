@@ -1,9 +1,9 @@
 /* Keep the same uncluttered import surface in the field guide and the atlas. */
-#syncOpen{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;white-space:nowrap;color:white;background:#1663cf;border:1px solid #1259bd;padding:7px 13px;font-weight:600;font-size:13px;border-radius:10px;line-height:1.35;cursor:pointer}
-#syncOpen:hover{background:#104fba;color:white}
+#syncOpen{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;white-space:nowrap;color:white;background:var(--accent);border:1px solid var(--accent);padding:7px 13px;font-weight:600;font-size:13px;border-radius:10px;line-height:1.35;cursor:pointer}
+#syncOpen:hover{background:var(--deep);color:white}
 #syncOpen svg{width:16px;height:16px}
 body:has(#syncDialog[open]){overflow:hidden}
-#syncDialog,#syncNotice{--sp:var(--panel,var(--card));--ss:var(--paper,var(--card2));--sl:var(--line,var(--border));--sm:var(--weak,var(--muted));--sb:#1764d3;--sa:var(--deep,var(--green));box-sizing:border-box;font-size:14px;line-height:1.55;color:var(--ink);background:var(--sp);border:1px solid var(--sl);box-shadow:0 24px 90px #06193140;border-radius:20px}
+#syncDialog,#syncNotice{--sp:var(--panel,var(--card));--ss:var(--paper,var(--card2));--sl:var(--line,var(--border));--sm:var(--weak,var(--muted));--sb:var(--accent);--sa:var(--deep,var(--green));box-sizing:border-box;font-size:14px;line-height:1.55;color:var(--ink);background:var(--sp);border:1px solid var(--sl);box-shadow:0 24px 90px #06193140;border-radius:20px}
 #syncDialog{position:fixed;inset:0;width:min(526px,94vw);max-width:94vw;max-height:90vh;max-height:90dvh;padding:0;margin:auto;overscroll-behavior:contain;overflow:auto}
 #syncDialog:not([open]),#syncNotice[hidden],#syncDialog [hidden]{display:none}
 #syncDialog *{box-sizing:border-box;min-width:0}
@@ -15,8 +15,8 @@ body:has(#syncDialog[open]){overflow:hidden}
 #syncDialog .pbs-head{padding:17px 0 14px;position:sticky;top:0;z-index:1;justify-content:space-between;background:var(--sp)}
 #syncDialog .pbs-head h2{font-size:21px;color:inherit;margin:0;font-weight:700}
 #syncDialog #syncClose{width:34px;height:34px;border:1px solid var(--sl);border-radius:50%;font:22px/1 system-ui;flex:none}
-#syncDialog .pbs-main{display:flex;align-items:center;gap:15px;padding:14px;border-radius:14px;background:color-mix(in srgb,#488cff 9%,var(--sp))}
-#syncBookmark{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:13px 14px 13px 8px;background:linear-gradient(135deg,#277af3,#1756c8);color:white;border:1px solid #1a60cd;box-shadow:0 2px 0 #0d469d,0 5px 10px #1145a31c;border-radius:11px;text-decoration:none;font-size:15px;font-weight:700;cursor:grab;flex:none;max-width:58%}
+#syncDialog .pbs-main{display:flex;align-items:center;gap:15px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,var(--sp))}
+#syncBookmark{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:13px 14px 13px 8px;background:linear-gradient(135deg,var(--accent),var(--deep));color:white;border:1px solid var(--deep);box-shadow:0 2px 0 #075647,0 5px 10px #00887320;border-radius:11px;text-decoration:none;font-size:15px;font-weight:700;cursor:grab;flex:none;max-width:58%}
 #syncBookmark:active{cursor:grabbing}
 #syncBookmark span{color:#ffdc66}
 #syncBookmark svg{flex:none;opacity:.65}
@@ -27,10 +27,10 @@ body:has(#syncDialog[open]){overflow:hidden}
 #syncDialog input,#syncDialog textarea{border-radius:11px;border:1px solid var(--sl);background:var(--ss);color:var(--ink);font:inherit;padding:11px 12px}
 #syncDialog #syncPaste{width:100%;font-size:15px;line-height:1.5;min-height:70px;resize:vertical;margin:0 0 10px;display:block}
 #syncDialog #syncPaste::placeholder{font:inherit;color:var(--sm);opacity:1}
-#syncDialog :is(textarea,input,button,a):focus-visible{outline:2px solid #559cff;outline-offset:2px}
+#syncDialog :is(textarea,input,button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #syncDialog #syncApply,#syncDialog #syncActions button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:11px;min-height:44px;text-decoration:none}
 #syncDialog #syncApply{background:var(--sb);color:white;font-size:16px;width:100%;min-height:46px}
-#syncDialog #syncApply:hover{background:#1055bf}
+#syncDialog #syncApply:hover{background:var(--deep)}
 #syncDialog #syncApply:disabled{opacity:.6;cursor:progress}
 #syncDialog #syncMsg:not(:empty){font-size:13px;color:var(--sa);margin:10px 0 0}
 #syncDialog .pbs-share{border-top:1px solid var(--sl);margin:19px 0 4px;padding-top:14px}
@@ -52,7 +52,6 @@ body:has(#syncDialog[open]){overflow:hidden}
 #syncNotice span{flex:auto;overflow-wrap:anywhere}
 #syncNotice #syncUndo{padding:8px 12px;color:var(--sp);background:var(--sa);border-radius:9px}
 #syncNotice #syncDismiss{margin-left:auto;min-width:27px;font-size:21px}
-@media(max-width:1120px){[data-look] header nav{display:none}[data-look] header #menu{display:flex}}
 @media(max-width:700px),(pointer:coarse) and (hover:none){
  #syncDialog .pbs-main,#syncDialog .pbs-desktop-tip,#syncDialog .pbs-desktop{display:none}
  #syncDialog .pbs-mobile-tip,#syncDialog .pbs-mobile{display:block}
@@ -77,14 +76,13 @@ body:has(#syncDialog[open]){overflow:hidden}
 }
 @media(max-width:355px){
  [data-look] header .options{gap:6px}
- [data-look] .options #lang svg{display:none}
  #syncDialog .pbs-shell{padding-inline:13px}
  #syncDialog #syncTransfer{flex-direction:column;text-align:center}
  #syncDialog .pbs-transfer-body{width:100%}
  #syncDialog #syncActions button{gap:3px}
  #syncDialog #syncMobile svg:last-child{display:none}
 }
-[data-theme=dark] #syncOpen,[data-theme=dark] #syncDialog #syncApply{background:#08775f;border-color:#228971}
+[data-theme=dark] #syncOpen,[data-theme=dark] #syncDialog #syncApply{background:var(--filled);border-color:var(--filled)}
 [data-theme=dark] #syncOpen:hover,[data-theme=dark] #syncDialog #syncApply:hover{background:#08644f}
 [data-theme=dark] #syncDialog .pbs-main{background:#2c2c2c}
 [data-theme=dark] #syncDialog #syncBookmark{background:linear-gradient(135deg,#09856c,#096651);border-color:#29957b;box-shadow:0 2px 0 #054736,0 4px 10px #0002}

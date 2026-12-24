@@ -14,6 +14,13 @@ window.PB_LEGENDS = {
       "Have 45 members in your League",
       "Clear Viridian Forest on Hard or higher",
       "Freeze enemies 2,500 times in one run"
+    ],
+    "nameES": "Articuno",
+    "placeES": "Glaciar Celeste",
+    "es": [
+      "Ten 45 miembros en tu Liga.",
+      "Gana en el Bosque Verde en Difícil o Pesadilla.",
+      "Congela a 2.500 Pokémon en una sola partida."
     ]
   },
   "145": {
@@ -31,6 +38,13 @@ window.PB_LEGENDS = {
       "Have 50 members in your League",
       "Clear Rocky Desert",
       "Defeat 3,000 Pokémon in the rain in one run"
+    ],
+    "nameES": "Zapdos",
+    "placeES": "Costa Tormenta",
+    "es": [
+      "Ten 50 miembros en tu Liga.",
+      "Gana en el Desierto Rocoso.",
+      "Derrota a 3.000 Pokémon bajo la lluvia en una sola partida."
     ]
   },
   "146": {
@@ -48,6 +62,13 @@ window.PB_LEGENDS = {
       "Have 55 members in your League",
       "Clear Rocky Desert on Hard or higher",
       "Burn enemies 8,000 times in one run"
+    ],
+    "nameES": "Moltres",
+    "placeES": "Desierto Rocoso",
+    "es": [
+      "Ten 55 miembros en tu Liga.",
+      "Gana en el Desierto Rocoso en Difícil o Pesadilla.",
+      "Quema a 8.000 Pokémon en una sola partida."
     ]
   },
   "150": {
@@ -65,6 +86,13 @@ window.PB_LEGENDS = {
       "Have 60 members in your League",
       "Have Articuno, Zapdos, and Moltres in your League",
       "Clear Rocky Desert on Hard or higher"
+    ],
+    "nameES": "Mewtwo",
+    "placeES": "Cueva Celeste",
+    "es": [
+      "Ten 60 miembros en tu Liga.",
+      "Ten a Articuno, Zapdos y Moltres en tu Liga.",
+      "Gana en el Desierto Rocoso en Difícil o Pesadilla."
     ]
   },
   "151": {
@@ -78,6 +106,11 @@ window.PB_LEGENDS = {
     ],
     "en": [
       "Have all 78 other Kanto members in your League"
+    ],
+    "nameES": "Mew",
+    "placeES": "Bosque Verde",
+    "es": [
+      "Reúne en tu Liga a los otros 78 miembros de Kanto."
     ]
   },
   "243": {
@@ -95,6 +128,13 @@ window.PB_LEGENDS = {
       "Have 30 Johto members in your League",
       "Fill Raikou’s tracking bar in Ecruteak City",
       "Start with a Johto Pokémon and paralyze enemies 1,500 times in one run"
+    ],
+    "nameES": "Raikou",
+    "placeES": "Granja Mu-mu",
+    "es": [
+      "Ten 30 miembros de Johto en tu Liga.",
+      "Completa la barra de rastreo de Raikou en Ciudad Iris.",
+      "Empieza con un Pokémon de Johto y paraliza a 1.500 Pokémon en una sola partida."
     ]
   },
   "244": {
@@ -112,6 +152,13 @@ window.PB_LEGENDS = {
       "Have 32 Johto members in your League",
       "Fill Entei’s tracking bar in Ecruteak City",
       "Start with a Johto Pokémon and burn enemies 3,000 times in one run"
+    ],
+    "nameES": "Entei",
+    "placeES": "Monte Plateado",
+    "es": [
+      "Ten 32 miembros de Johto en tu Liga.",
+      "Completa la barra de rastreo de Entei en Ciudad Iris.",
+      "Empieza con un Pokémon de Johto y quema a 3.000 Pokémon en una sola partida."
     ]
   },
   "245": {
@@ -129,6 +176,13 @@ window.PB_LEGENDS = {
       "Have 34 Johto members in your League",
       "Fill Suicune’s tracking bar in Ecruteak City",
       "Start with a Johto Pokémon and freeze enemies 1,500 times in one run"
+    ],
+    "nameES": "Suicune",
+    "placeES": "Lago de la Furia",
+    "es": [
+      "Ten 34 miembros de Johto en tu Liga.",
+      "Completa la barra de rastreo de Suicune en Ciudad Iris.",
+      "Empieza con un Pokémon de Johto y congela a 1.500 Pokémon en una sola partida."
     ]
   },
   "249": {
@@ -146,6 +200,13 @@ window.PB_LEGENDS = {
       "Have 40 Johto members in your League",
       "Have Raikou, Entei, and Suicune in your League",
       "Start with a Johto Pokémon and clear Whirl Grotto or Ecruteak City on Nightmare"
+    ],
+    "nameES": "Lugia",
+    "placeES": "Gruta Remolino",
+    "es": [
+      "Ten 40 miembros de Johto en tu Liga.",
+      "Ten a Raikou, Entei y Suicune en tu Liga.",
+      "Empieza con un Pokémon de Johto y gana en la Gruta Remolino o en Ciudad Iris en Pesadilla."
     ]
   },
   "250": {
@@ -163,6 +224,13 @@ window.PB_LEGENDS = {
       "Have 40 Johto members in your League",
       "Have Raikou, Entei, and Suicune in your League",
       "Start with a Johto Pokémon and clear Ecruteak City on Hard or higher"
+    ],
+    "nameES": "Ho-Oh",
+    "placeES": "Ciudad Iris",
+    "es": [
+      "Ten 40 miembros de Johto en tu Liga.",
+      "Ten a Raikou, Entei y Suicune en tu Liga.",
+      "Empieza con un Pokémon de Johto y gana en Ciudad Iris en Difícil o Pesadilla."
     ]
   },
   "251": {
@@ -178,6 +246,12 @@ window.PB_LEGENDS = {
     "en": [
       "Have 45 Johto members in your League",
       "Start with a Johto Pokémon and clear Ilex Forest on Hard or higher"
+    ],
+    "nameES": "Celebi",
+    "placeES": "Bosque Encina",
+    "es": [
+      "Ten 45 miembros de Johto en tu Liga.",
+      "Empieza con un Pokémon de Johto y gana en el Bosque Encina en Difícil o Pesadilla."
     ]
   },
   "377": {
@@ -195,6 +269,13 @@ window.PB_LEGENDS = {
       "Have 30 Hoenn members in your League",
       "Have Wailmer and Relicanth in your League",
       "Start with a Hoenn Pokémon and break 75 rocks in total with Rock Smash"
+    ],
+    "nameES": "Regirock",
+    "placeES": "",
+    "es": [
+      "Ten 30 miembros de Hoenn en tu Liga.",
+      "Ten a Wailmer y Relicanth en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y rompe un total de 75 rocas con Golpe Roca."
     ]
   },
   "378": {
@@ -212,6 +293,13 @@ window.PB_LEGENDS = {
       "Have 30 Hoenn members in your League",
       "Have Wailmer and Relicanth in your League",
       "Start with a Hoenn Pokémon and freeze enemies 1,500 times in one run"
+    ],
+    "nameES": "Regice",
+    "placeES": "",
+    "es": [
+      "Ten 30 miembros de Hoenn en tu Liga.",
+      "Ten a Wailmer y Relicanth en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y congela a 1.500 Pokémon en una sola partida."
     ]
   },
   "379": {
@@ -229,6 +317,13 @@ window.PB_LEGENDS = {
       "Have 30 Hoenn members in your League",
       "Have Wailmer and Relicanth in your League",
       "Start with a Hoenn Pokémon and recover 30,000 HP in total"
+    ],
+    "nameES": "Registeel",
+    "placeES": "",
+    "es": [
+      "Ten 30 miembros de Hoenn en tu Liga.",
+      "Ten a Wailmer y Relicanth en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y recupera 30.000 PS en total."
     ]
   },
   "380": {
@@ -246,6 +341,13 @@ window.PB_LEGENDS = {
       "Have 38 Hoenn members in your League",
       "Start with a Hoenn Pokémon and clear Storm Coast on Hard or higher",
       "Start with a Hoenn Pokémon and dodge 200 attacks in total"
+    ],
+    "nameES": "Latias",
+    "placeES": "",
+    "es": [
+      "Ten 38 miembros de Hoenn en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y gana en la Costa Tormenta en Difícil o Pesadilla.",
+      "Empieza con un Pokémon de Hoenn y esquiva 200 ataques en total."
     ]
   },
   "381": {
@@ -263,6 +365,13 @@ window.PB_LEGENDS = {
       "Have 38 Hoenn members in your League",
       "Start with a Hoenn Pokémon and clear Cinnabar Island on Hard or higher",
       "Start with a Hoenn Pokémon and defeat 12,000 Pokémon in one run"
+    ],
+    "nameES": "Latios",
+    "placeES": "",
+    "es": [
+      "Ten 38 miembros de Hoenn en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y gana en la Isla Canela en Difícil o Pesadilla.",
+      "Empieza con un Pokémon de Hoenn y consigue 12.000 bajas en una sola partida."
     ]
   },
   "382": {
@@ -280,6 +389,13 @@ window.PB_LEGENDS = {
       "Have 45 Hoenn members in your League",
       "Have Regirock, Regice, and Registeel in your League",
       "Start with a Hoenn Pokémon and defeat 3,000 Pokémon in the rain in one run"
+    ],
+    "nameES": "Kyogre",
+    "placeES": "Ruta 119 y Arborada",
+    "es": [
+      "Ten 45 miembros de Hoenn en tu Liga.",
+      "Ten a Regirock, Regice y Registeel en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y derrota a 3.000 Pokémon bajo la lluvia en una sola partida."
     ]
   },
   "383": {
@@ -297,6 +413,13 @@ window.PB_LEGENDS = {
       "Have 45 Hoenn members in your League",
       "Have Regirock, Regice, and Registeel in your League",
       "Start with a Hoenn Pokémon and burn enemies 3,000 times in one run"
+    ],
+    "nameES": "Groudon",
+    "placeES": "",
+    "es": [
+      "Ten 45 miembros de Hoenn en tu Liga.",
+      "Ten a Regirock, Regice y Registeel en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y quema a 3.000 Pokémon en una sola partida."
     ]
   },
   "384": {
@@ -314,6 +437,13 @@ window.PB_LEGENDS = {
       "Have 55 Hoenn members in your League",
       "Have Kyogre and Groudon in your League",
       "Start with a Hoenn Pokémon and clear Mt. Silver on Nightmare"
+    ],
+    "nameES": "Rayquaza",
+    "placeES": "Arrecípolis",
+    "es": [
+      "Ten 55 miembros de Hoenn en tu Liga.",
+      "Ten a Kyogre y Groudon en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y gana en el Monte Plateado en Pesadilla."
     ]
   },
   "385": {
@@ -329,6 +459,12 @@ window.PB_LEGENDS = {
     "en": [
       "Have 65 Hoenn members in your League",
       "Start with a Hoenn Pokémon and charge 25 comet fragments in total in Survival"
+    ],
+    "nameES": "Jirachi",
+    "placeES": "",
+    "es": [
+      "Ten 65 miembros de Hoenn en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y carga un total de 25 fragmentos de cometa en Supervivencia."
     ]
   },
   "386": {
@@ -346,6 +482,13 @@ window.PB_LEGENDS = {
       "Have 60 Hoenn members in your League",
       "Have Rayquaza in your League",
       "Start with a Hoenn Pokémon and Mega Evolve or Dynamax 20 times in total"
+    ],
+    "nameES": "Deoxys",
+    "placeES": "",
+    "es": [
+      "Ten 60 miembros de Hoenn en tu Liga.",
+      "Ten a Rayquaza en tu Liga.",
+      "Empieza con un Pokémon de Hoenn y usa la megaevolución o el fenómeno Dinamax un total de 20 veces."
     ]
   }
 };

@@ -2,11 +2,11 @@
 (() => {
   'use strict';
   const labels = {
-    all:['全部来源','All sources'], regular:['普通敌人','Regular enemies'],
-    resident:['常驻居民','Residents'], late:['后期敌人','Late waves'],
-    special:['特殊物种','Special spawns'], totem:['霸主','Totems'],
-    summoner:['召唤者','Summoners'], guardian:['守护者','Guardians'],
-    alpha:['普通 Alpha 候选','Possible Alphas'], rift:['本局裂隙 Alpha','Rift Alpha']
+    all:['全部来源','All sources','Todos los orígenes'], regular:['普通敌人','Regular enemies','Enemigos comunes'],
+    resident:['常驻居民','Residents','Residentes'], late:['后期敌人','Late waves','Oleadas finales'],
+    special:['特殊物种','Special spawns','Especiales'], totem:['霸主','Totems','Dominantes'],
+    summoner:['召唤者','Summoners','Invocadores'], guardian:['守护者','Guardians','Guardianes'],
+    alpha:['普通 Alpha 候选','Possible Alphas','Posibles Alfa'], rift:['本局裂隙 Alpha','Rift Alpha','Alfa de la grieta']
   };
   let index, current;
   const groupBy = (list, key) => {
@@ -37,7 +37,8 @@
   }
   function open() {
     if (current?.open) return;
-    const en = state.en, tr = (z,e) => en ? e : z;
+    const lang = document.documentElement.lang;
+    const tr = (z,e,s) => lang==='es' ? s : lang.startsWith('en') ? e : z;
     const label = k => tr(...labels[k]);
     const dialog = current = document.createElement('dialog');
     const el = s => dialog.querySelector(s);
@@ -49,17 +50,17 @@
     dialog.setAttribute('aria-labelledby','pbs-title');
     dialog.innerHTML = `
       <div class="pbs-top">
-        <div class="pbs-title"><h2 id="pbs-title">${icon('map-pin')}${tr('按出没来源','Encounter sources')}</h2>
+        <div class="pbs-title"><h2 id="pbs-title">${icon('map-pin')}${tr('按出没来源','Encounter sources','Encuentros por origen')}</h2>
           <button type="button" autofocus class="circle" aria-label="${t('close')}">${icon('x')}</button></div>
         <div class="pbs-filters">
           <input type="search" autocomplete="off" placeholder="${t('searchNameOrNumber')}" aria-label="${t('search')}">
-          <select class="pbs-kind" aria-label="${tr('出没来源','Source')}">${options(Object.keys(labels).map(k=>[k,label(k)]),kind)}</select>
+          <select class="pbs-kind" aria-label="${tr('出没来源','Source','Origen del encuentro')}">${options(Object.keys(labels).map(k=>[k,label(k)]),kind)}</select>
           <select class="pbs-map" aria-label="${t('spawnMap')}"></select>
           <select class="pbs-floor" aria-label="${t('floor')}">${options([0,1,2,3].map(f=>[f,fl(f)]),stage)}</select>
         </div>
         <div class="pbs-switch">
-          <button data-source-layout="species">${tr('按精灵','Pokémon')}</button>
-          <button data-source-layout="map">${tr('按地图和楼层','Maps & floors')}</button>
+          <button data-source-layout="species">${tr('按宝可梦','Pokémon','Por Pokémon')}</button>
+          <button data-source-layout="map">${tr('按地图和楼层','Maps & floors','Mapas y pisos')}</button>
         </div>
       </div>
       <div class="pbs-body">
@@ -69,7 +70,7 @@
       </div>`;
     const input = el('input'), list = el('.pbs-list');
     input.value = state.q || '';
-    const count = n => en ? n+' Pokémon' : n+' 种';
+    const count = n => n+tr(' 种',' Pokémon',' Pokémon');
     const location = row => mapName(row.map)+' · '+fl(row.stage);
     const bySpecies = rows => [...groupBy(rows,r=>r.id)].sort(([a],[b])=>a-b);
     const tags = rows => [...new Set(rows.map(r=>r.kind))]
@@ -94,7 +95,7 @@
           const other = sources().filter(r=>r.id===id && !shown.has(r) && (kind==='alpha')===(r.kind==='alpha'));
           if (other.length) {
             const places = [...groupBy(other,location)].map(([place,group])=>rowHTML(place,group)).join('');
-            node.insertAdjacentHTML('beforeend',`<details class="pbs-other"><summary>${tr('其他地图、楼层和来源','Other maps, floors & sources')}${icon('chevron-down')}</summary>${places}</details>`);
+            node.insertAdjacentHTML('beforeend',`<details class="pbs-other"><summary>${tr('其他地图、楼层和来源','Other maps, floors & sources','Otros mapas, pisos y orígenes')}${icon('chevron-down')}</summary>${places}</details>`);
           }
         };
       });
@@ -118,15 +119,15 @@
         b.setAttribute('aria-pressed',String(layout === b.dataset.sourceLayout));
       }
       const notes = {
-        rift:tr('裂隙 Alpha 由当局游戏决定，请在游戏里查看。','Check the current run in the game for its Rift Alpha.'),
-        alpha:tr('根据敌人和进化关系推算，实际的 Alpha 取决于本局刷出的敌人。','These are estimates based on enemies and their evolutions. Actual Alphas depend on your run.'),
-        special:tr('这里查特殊怪实际出现的楼层。普通异色则按整张地图的特殊名单抽取。','These are the actual spawn floors. Shiny rolls use the map-wide special list instead.')
+        rift:tr('裂隙 Alpha 由当局游戏决定，请在游戏里查看。','Check the current run in the game for its Rift Alpha.','El juego elige al Alfa de la grieta en cada partida. Comprueba cuál te ha tocado en el juego.'),
+        alpha:tr('根据敌人和进化关系推算，实际的 Alpha 取决于本局刷出的敌人。','These are estimates based on enemies and their evolutions. Actual Alphas depend on your run.','La lista se estima a partir de los enemigos y sus evoluciones. Los Alfa dependen de los enemigos que aparezcan en la partida.'),
+        special:tr('这里查特殊怪实际出现的楼层。普通异色则按整张地图的特殊名单抽取。','These are the actual spawn floors. Shiny rolls use the map-wide special list instead.','Aquí se indican los pisos en los que aparecen los Pokémon especiales. Para los variocolor se usa la lista de especiales de todo el mapa.')
       };
-      el('.pbs-note').textContent = notes[kind] || tr('能遇到敌人，不代表能刷到它的异色。此处只查出没，不改收藏。Alpha 候选请单独筛选。','Encounters do not imply Shiny eligibility. This view leaves your collection unchanged. Select Alphas separately.');
-      el('.pbs-count').textContent = kind==='rift' ? '' : count(counts.get(map).size)+' · '+selected.length+tr(' 条出没记录',' encounter records');
+      el('.pbs-note').textContent = notes[kind] || tr('能遇到敌人，不代表能刷到它的异色。此处只查出没，不改收藏。Alpha 候选请单独筛选。','Encounters do not imply Shiny eligibility. This view leaves your collection unchanged. Select Alphas separately.','No todos los Pokémon que ves aquí pueden salir variocolor. Esta vista no cambia tu colección. Usa el filtro de Alfa para ver los posibles candidatos.');
+      el('.pbs-count').textContent = kind==='rift' ? '' : count(counts.get(map).size)+' · '+selected.length+tr(' 条出没记录',' encounter records',selected.length===1?' encuentro':' encuentros');
       list.replaceChildren();
       if (!selected.length) {
-        if(kind!=='rift') list.textContent=tr('没有匹配的出没记录，试试其他地图或楼层。','No matches. Try a different map or floor.');
+        if(kind!=='rift') list.textContent=tr('没有匹配的出没记录，试试其他地图或楼层。','No matches. Try a different map or floor.','No hay coincidencias. Prueba con otro mapa o piso.');
       } else if (layout==='species') {
         populate(list,bySpecies(selected));
       } else {
