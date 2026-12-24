@@ -415,7 +415,102 @@ function render(){
 }
 
 const sheet=$('sheet');
+// The shared URL must never include a player's query string, filters or collection code.
+const publicAtlas='https://jonh999999.github.io/pokebonk-shiny-explorer/';
+const creditDialog=$('creditWelcome');
+function showCredit(){
+ if(creditDialog.open)return;
+ const line=t('author')+' Jon H · '+t('sourceName')+' CNPO';
+ const shareText='PokéBonk · '+t('shinyAtlas')+'\n'+line+'\n'+publicAtlas;
+ creditDialog.innerHTML=`<div class="welcomeArt" aria-hidden="true">
+     <img class="welcomeField" src="${document.querySelector('.field').currentSrc||document.querySelector('.field').src}" alt="">
+     ${[1,4,7].map(id=>sprite(id)).join('')}
+   </div>
+   <button type="button" class="circle" id="creditClose" aria-label="${t('close')}">${icon('x')}</button>
+   <div class="welcomeText">
+     <h2 id="creditHeading" tabindex="-1" autofocus>${t('creditTitle')}</h2>
+     <p id="creditIntro">${t('creditIntro')}</p>
+     <p id="creditShare">${t('creditShare')}</p>
+     <div class="creditBox"><strong>${line}</strong>
+       <button type="button" id="creditCopy" aria-live="polite">${icon('library')}${t('creditCopy')}</button>
+       <textarea readonly hidden aria-label="${t('creditCopy')}"></textarea>
+     </div>
+     <button type="button" id="creditAccept">${t(sheet.open?'close':'creditEnter')}</button>
+   </div>`;
+ const close=()=>creditDialog.close();
+ $('creditClose').onclick=close;
+ $('creditAccept').onclick=close;
+ $('creditCopy').onclick=async e=>{
+   const b=e.currentTarget;
+   try{
+     await navigator.clipboard.writeText(shareText);
+     b.innerHTML=icon('check')+t('creditCopied');
+   }catch{
+     const box=b.nextElementSibling;
+     b.textContent=t('creditSelect');box.value=shareText;box.hidden=false;box.focus();box.select();
+   }
+ };
+ creditDialog.showModal();
+ creditDialog.scrollTop=0;
+}
+creditDialog.addEventListener('click',e=>{if(e.target===creditDialog)creditDialog.close()});
+creditDialog.addEventListener('close',()=>{try{localStorage.setItem('pb-credit-seen','1')}catch{}});
+function firstWelcome(){
+ try{if(localStorage.getItem('pb-credit-seen')==='1')return}catch{}
+ if(!document.querySelector('dialog[open]')&&$('syncNotice').hidden)showCredit();
+}
+
+// Keep a stable snapshot of the complete filtered list, including cards not rendered yet.
+let browse=null,touchOrigin=null;
+function entryHeading(p,order){
+ const ids=order||selected().map(row=>row.id);
+ let index=ids.indexOf(familyMode()?p.family:p.id);
+ if(index===-1)index=ids.indexOf(p.id);
+ browse=index<0||ids.length<2?null:{ids,index};
+ if(!browse)return;
+ const buttons=[-1,1].map(n=>{
+   const text=t(n<0?'dexPrevious':'dexNext');
+   return `<button type="button" class="dexStep" data-dex-step="${n}" title="${text}" aria-label="${text}">${icon(n<0?'chevron-left':'chevron-right')}</button>`;
+ }).join('');
+ sheet.querySelector('h2').setAttribute('aria-live','polite');
+ sheet.querySelector('#close').insertAdjacentHTML('beforebegin',`<div class="dexSteps">${buttons}</div>`);
+}
+function stepEntry(n,focus=false){
+ if(!browse||!sheet.open||!sheet.querySelector('.dexSteps'))return;
+ const {ids,index}=browse;
+ const next=ids[(index+n+ids.length)%ids.length];
+ detail(db.species[next],ids);
+ if(focus)sheet.querySelector('[data-dex-step="'+n+'"]')?.focus({preventScroll:true});
+}
+sheet.addEventListener('keydown',e=>{
+ if(!browse||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();stepEntry(e.key==='ArrowLeft'?-1:1,true);
+ }
+});
+sheet.addEventListener('touchstart',e=>{
+ touchOrigin=null;
+ if(!browse||e.touches.length!==1||e.target===sheet||e.target.closest('input,textarea,select,a,[contenteditable]'))return;
+ const {clientX:x,clientY:y}=e.touches[0];
+ touchOrigin={x,y,top:sheet.scrollTop};
+},{passive:true});
+sheet.addEventListener('touchmove',e=>{
+ if(!touchOrigin)return;
+ const point=e.touches[0];
+ if(e.touches.length!==1||Math.abs(point.clientY-touchOrigin.y)>Math.max(12,Math.abs(point.clientX-touchOrigin.x)))touchOrigin=null;
+},{passive:true});
+sheet.addEventListener('touchcancel',()=>{touchOrigin=null},{passive:true});
+sheet.addEventListener('touchend',e=>{
+ const start=touchOrigin;touchOrigin=null;
+ if(!start||e.touches.length||!e.changedTouches.length||Math.abs(start.top-sheet.scrollTop)>6)return;
+ const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+ if(Math.abs(dx)<Math.max(42,sheet.clientWidth*.13,Math.abs(dy)*1.65))return;
+ if(e.cancelable)e.preventDefault();
+ stepEntry(dx<0?1:-1);
+},{passive:false});
+
 function modal(heading,body){
+ browse=null;touchOrigin=null;
  sheet.firstElementChild.innerHTML=`<div class="modalHead"><h2>${heading}</h2><button class="circle" id="close" aria-label="${t('close')}" data-action="close">${icon('x')}</button></div>${body}`;
  if(!sheet.open)sheet.showModal();
  sheet.scrollTop=0;
@@ -469,7 +564,7 @@ function statRadar(stats){
    ${points.map(([x,y],i)=>`<circle${stats[radarAxes[i]]>radarLimit?' class="over"':''} cx="${x}" cy="${y}" r="4.1"/>`).join('')}
  </svg>`;
 }
-function statPanel(p){
+function statPanel(p,expanded=false){
  const family=group(p),hasForms=family.length>1;
  // Reserve only the extra vertical space needed by HP and Speed. The hexagon stays the same size.
  const extra=k=>Math.max(0,p.stats[k]/radarLimit-1)*radarRadius/200;
@@ -480,22 +575,23 @@ function statPanel(p){
      <dt>${t(key)}</dt><dd>${value}</dd>
    </div>`;
  }).join('');
- return `<section class="baseStats" data-stats="${p.id}">
-   <div class="statsHeading"><strong>${t('statTitle')}</strong><small>0–${radarLimit}</small>
-     <span class="statsTotal">${t('total')} <b data-bst="${p.bst}">${p.bst}</b></span>
-   </div>
+ return `<details class="baseStats" data-stats="${p.id}"${expanded?' open':''}>
+   <summary class="statsHeading"><strong>${t('statTitle')}</strong><small>0–${radarLimit}</small>
+     <span class="statsTotal">${t('total')} <b data-bst="${p.bst}">${p.bst}</b></span>${icon('chevron-down')}
+   </summary>
    ${hasForms?`<div class="statForms" role="group" aria-label="${t('statForm')}">${family.map(form=>`<button data-stats-form="${form.id}" aria-pressed="${form.id===p.id}">${title(form)}</button>`).join('')}</div>`:''}
    <div class="radarPanel" data-limit="${radarLimit}"><div class="radarField" style="--above:${extra('hp')};--below:${extra('spe')}">${statRadar(p.stats)}<dl class="statGrid">${rows}</dl></div></div>
- </section>`;
+ </details>`;
 }
-function detail(p){
+function detail(p,order){
+ const entry=p;
  p=showForm(p);
  if(PB_LEGENDS[p.id]){
    const own=owned(p);
    const markButton=`<button class="legendMark" data-own="${p.id}" data-root="${p.id}" aria-pressed="${own}">${icon(own?'circle-check':'bookmark')}${own?t('collectedAlt'):t('markCollected')}</button>`;
-   modal(idNo(p.id)+'　'+title(p),`${PBLooks.header(p,markButton)}${statPanel(p)}${PBLooks.skins(p)}${PBLegend.detail(p.id,{en:state.language==='en',classic:state.classic})}
+   modal(idNo(p.id)+'　'+title(p),`${PBLooks.header(p,markButton)}${PBLegend.detail(p.id,{en:state.language==='en',classic:state.classic,afterRoute:statPanel(p)+PBLooks.skins(p)})}
     <p class="muted">${t('legendNoTrade')} ${state.classic?t('classicArtSource'):t('spriteColorsAreIllustrative')}</p>`);
-   PBLooks.attach(p);
+   PBLooks.attach(p);entryHeading(entry,order);
    return;
  }
  const gs=group(p),rows=gs.filter(s=>fits(s,'all',0,'all')).flatMap(s=>routes()[s.id]);
@@ -515,12 +611,14 @@ function detail(p){
  const ownBtns=(state.classic?[p]:gs).map(s=>`<button class="ownBtn ${owned(s)?'yes':''}" data-own="${s.id}" data-root="${p.id}">${icon('check')}${gs.length>1&&!state.classic?title(s)+' · ':''}${owned(s)?t('collectedAlt'):t('markCollected')}${state.classic?'':' · '+priceText(s.price)}</button>`).join('');
  const classicFamily=state.classic&&gs.length>1?`<div class="familyArt">${gs.map(s=>`<div>${sprite(s.id,true)}<span>${title(s)}</span></div>`).join('')}</div>`:'';
  modal(idNo(p.id)+'　'+title(p)+(gs.length>1?t('familySuffix'):''),`${PBLooks.header(p)}
-   ${classicFamily}${statPanel(p)}${PBLooks.skins(p)}<div class="ownBtns">${ownBtns}</div><p class="muted">${state.classic?t('classicRecordsAreSharedBy'):t('onlySeenUncollectedNonLegendaryNonMythical')}</p>
-   ${recruitment(p)}
-   <h3>${t('locations')}</h3>
+   <div class="encounterTop"><h3>${t('locations')}</h3>${gs.length===1||state.classic?ownBtns:''}</div>
    ${rowsHTML||'<p>'+t('noWildRouteForThis')+'</p>'}
+   ${gs.length>1&&!state.classic?`<div class="ownBtns">${ownBtns}</div>`:''}
+   <p class="muted">${state.classic?t('classicRecordsAreSharedBy'):t('onlySeenUncollectedNonLegendaryNonMythical')}</p>
+   ${classicFamily}${statPanel(p)}${PBLooks.skins(p)}
+   ${recruitment(p)}
    <p class="muted">${state.classic?t('classicArtSource'):t('spriteColorsAreIllustrative')}</p>`);
- PBLooks.attach(p);
+ PBLooks.attach(p);entryHeading(entry,order);
 }
 // Preview either collection in the dialog. Only selecting a map changes the main grid.
 function hints(isClassic=state.classic){
@@ -608,6 +706,7 @@ function mark(id){
 }
 const actions={
  close(){sheet.close()},
+ credits:showCredit,
  poster(){showGuide('poster')},
  sources(){sheet.close();PBSources.open()},
  home(){sheet.close();reset();render();scrollMaps();scrollTo({top:0,behavior:'smooth'})},
@@ -619,6 +718,7 @@ const actions={
  info(){modal(t('quickGuide'),`<div class="info"><button class="infoLink posterLink" data-action="poster">${icon('book-open')}${t('poster')}${icon('chevron-right')}</button><h3>${t('findALocation')}</h3>
    <p>${t('chooseAMapAndFloor')}</p>
    <p>${t('sortGuide')}</p>
+   <p>${t('dexGuide')}</p>
    <p class="muted">${t('recruitGuide')}</p>
    <button class="legendLaunch guideLegend" data-pbh-open="guide">${icon('star')}${t('legendTip')}${icon('chevron-right')}</button>
    <button class="infoLink" data-action="sources">${icon('layers')}${t('sourceView')}${icon('chevron-right')}</button>
@@ -630,7 +730,8 @@ const actions={
    <p class="muted">${t('recentInfo')}</p>
    <h3>${t('syncing')}</h3>
    <p>${t('syncInstructions')}</p>
-   <p class="muted">${t('thisPreviewUsesATemporary')}</p></div>`)},
+   <p class="muted">${t('thisPreviewUsesATemporary')}</p>
+   <button class="infoLink creditLink" data-action="credits">${icon('library')}${t('creditInfo')}${icon('chevron-right')}</button></div>`)},
  route:hints,filters,
  quick(){state.quick=!state.quick;toolbar();cards()},
  apply(){
@@ -683,15 +784,16 @@ document.addEventListener('click',ev=>{
    panel.querySelector('.pb-evo-body').innerHTML=evolutionNotes(db.species[d.evolution]);
    return;
  }
+ if(d.dexStep){stepEntry(Number(d.dexStep),true);return}
  if(d.statsForm){
    const form=db.species[d.statsForm];
-   b.closest('.baseStats').outerHTML=statPanel(form);
+   b.closest('.baseStats').outerHTML=statPanel(form,true);
    PBLooks.change(form);
    sheet.querySelector('[data-stats-form][aria-pressed=true]').focus({preventScroll:true});
    return;
  }
  if(d.clear){if(d.clear==='sort')state.reverse=false;state[d.clear]=d.clear==='family'?false:d.clear==='sort'?'dex':'all';state.limit=24;toolbar();cards();return}
- if(d.own){mark(+d.own);detail(db.species[d.root]);return}
+ if(d.own){const order=browse?.ids;mark(+d.own);detail(db.species[d.root],order);return}
  if(d.mark){
    const p=db.species[d.mark];
    if(!state.classic&&group(p).length>1)detail(p);
@@ -735,9 +837,10 @@ document.addEventListener('click',ev=>{
 });
 PBLegend.configure({
  sprite:id=>sprite(id),scenery:mapArt,ball:'<img src="poke-ball.png" alt="">',
- onPick:id=>{detail(db.species[id]);sheet.scrollTop=0}
+ onPick:id=>{detail(db.species[id],Object.keys(PB_LEGENDS).map(Number));sheet.scrollTop=0}
 });
 setArt();render();
+const hasSyncFragment=location.hash.startsWith('#sync=');
 PBSync.init({species:db.species,historyKey,get:()=>({normal,classic,recent:captureOrder}),
  replace(data){
    normal=new Set(data.normal);classic=new Set(data.classic);
@@ -754,3 +857,4 @@ else if(query.get('view')==='routes')hints(query.get('variant')==='classic');
 else if(db.species[Number(query.get('dex'))])detail(db.species[Number(query.get('dex'))]);
 else if(PB_LEGENDS[legend])detail(db.species[legend]);
 else if(query.has('legends'))PBLegend.open(query.get('legends'));
+else if(!hasSyncFragment&&!query.has('sync'))firstWelcome();

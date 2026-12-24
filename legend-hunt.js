@@ -94,7 +94,7 @@ function lesson(en,compact=false){
  <div class="pbh-questions">${qa.map(([q,a])=>`<div><b>${q}</b><span>${a}</span></div>`).join('')}</div>
  ${compact?`<button class="pbh-link" data-pbh-open="guide">${l('试算未中次数与概率','Try the odds calculator','Calcular la probabilidad')}${chevron}</button>`:''}</div>`;
 }
-function detail(id,{en=false,classic=false}={}){
+function detail(id,{en=false,classic=false,afterRoute=''}={}){
  id=Number(id);
  const p=dex[id]; if(!p)return '';
  const l=translate(en), place=locationOf(id,en);
@@ -106,6 +106,7 @@ function detail(id,{en=false,classic=false}={}){
  ${place?`<div class="pbh-place">${config.scenery?.(p.map)||star}<div><b>${place}</b><small>${l('第 4 层圣域 · 固定首领','Floor 4 sanctuary · Fixed boss','Santuario del piso 4 · Jefe fijo')}</small></div></div>`:''}
  <div class="pbh-path"><b>${id===150?l('额外首领战','Extra boss','Jefe adicional'):place?l('特殊遭遇','Special encounter','Encuentro especial'):l('联盟特殊遭遇 · 无固定圣域','League encounter · No fixed sanctuary','Encuentro de la Liga · Sin santuario fijo')}</b>${route}</div>
  <div class="pbh-ball">${config.ball||star}<span>${place?l('遇到异色首领，打倒后先靠近投球再进传送门。','Defeat the Shiny boss, then throw a ball before taking the portal.','Derrota al jefe variocolor, acércate y lanza una Poké Ball antes de entrar en el portal.'):l('先削弱，再靠近投球。','Weaken it, get close and throw a ball.','Debilítalo, acércate y lanza una Poké Ball.')} ${l('入盟不等于收下异色。','Recruitment alone does not register the Shiny.','Reclutarlo en la Liga no cuenta como captura del variocolor.')}</span></div>
+ ${afterRoute}
  <div class="pbh-title">${l('本体招募条件','League recruitment','Requisitos para entrar en tu Liga')}</div>
  <ol class="pbh-goals">${p[l('zh','en','es')].map((goal,i)=>`<li><span>${i+1}</span>${goal}</li>`).join('')}</ol>
  ${place?`<div class="pbh-hint">${l('这些条件用于招募本体，不是挑战圣域的门槛。','These requirements are for recruitment, not for reaching the sanctuary.','Estos requisitos sirven para reclutar al Pokémon. Puedes ir al santuario sin cumplirlos.')}</div>`:''}

@@ -863,3 +863,70 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
  .skinList summary span{display:none}
  .skinList summary svg:last-child{margin-left:auto}
 }
+
+/* Entry navigation, encounter priority and first-visit attribution */
+#creditWelcome{width:min(434px,92vw);max-height:93dvh;overflow-x:hidden}
+#creditClose{position:absolute;right:13px;top:13px;background:#132c32a6;color:white;border-color:#fff6;width:34px;height:34px}
+.welcomeArt{height:114px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;isolation:isolate;--size:58px}
+.welcomeField,.welcomeArt::before{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.welcomeField{object-fit:cover;object-position:60% 64%}
+.welcomeArt::before{content:"";z-index:0;background:linear-gradient(transparent 52%,var(--panel))}
+.welcomeArt .sprite{filter:drop-shadow(0 3px 1px #0f2c3840)}
+.welcomeText{padding:12px 24px 23px}
+.welcomeText h2{outline:none;justify-content:center;text-align:center;color:var(--ink);font-size:24px;font-weight:700;line-height:1.25}
+.welcomeText p{font-size:14px;line-height:1.55;margin-block:12px}
+.creditBox{background:var(--paper);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:11px 8px 6px}
+.creditBox strong{font-size:14px}
+#creditCopy,.creditLink{color:var(--deep);font-size:13px;font-weight:600}
+#creditCopy{min-height:32px}
+#creditCopy svg{width:16px}
+.creditBox textarea{font:12px/1.4 var(--face);width:98%;height:76px;color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+#creditAccept{width:100%;min-height:45px;font-size:15px;font-weight:700;color:white;background:var(--filled,var(--accent));border-radius:12px;margin-top:15px}
+#creditAccept:hover{filter:brightness(1.08)}
+#creditCopy:hover{text-decoration:underline}
+@media(max-width:440px),(max-height:700px){
+ .welcomeArt{height:85px;--size:47px}
+ .welcomeText{padding:9px 17px 17px}
+ .welcomeText h2{font-size:21px}
+ .welcomeText p{font-size:13px;margin-block:10px}
+}
+#sheet:has(.dexSteps){touch-action:pan-y pinch-zoom}
+.dexSteps{display:flex;gap:7px;margin-left:auto}
+.dexStep{position:fixed;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;color:white;background:#14222499;box-shadow:0 2px 14px #0c161c29;border:1px solid #ffffff80;z-index:6}
+.dexStep[data-dex-step="-1"]{right:calc(50vw + 294px)}
+.dexStep[data-dex-step="1"]{left:calc(50vw + 294px)}
+.dexStep svg{width:28px;height:28px}
+.dexStep:hover,.dexStep:focus-visible{background:var(--filled,var(--accent));color:white}
+.modal .encounterTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.modal .encounterTop h3{margin:0;line-height:1.3}
+.encounterTop .ownBtn{padding:6px 9px;font-size:12px;border-radius:8px;line-height:1.4;gap:4px;min-height:32px}
+.encounterTop .ownBtn svg{width:15px;height:15px;flex:none}
+details.baseStats{padding:0 13px;border-radius:12px}
+details.baseStats[open]{padding-bottom:12px}
+.statsHeading{list-style:none;cursor:pointer;min-height:46px}
+.statsHeading::-webkit-details-marker{display:none}
+.statsHeading small{display:none}
+.baseStats[open] .statsHeading small{display:inline}
+.statsHeading svg{width:18px;height:18px;flex:none;color:var(--deep)}
+.baseStats[open] .statsHeading svg{transform:rotate(180deg)}
+.baseStats:not([open]) .statsTotal b{font-size:17px}
+@media(max-width:730px){
+ .modalHead:has(.dexSteps){gap:6px}
+ .modalHead:has(.dexSteps) h2,#sheet:has(.legendHero .legendMark) .modalHead:has(.dexSteps) h2{font-size:clamp(16px,4.7vw,20px);line-height:1.35}
+ .dexSteps{gap:5px}
+ .dexStep{position:static;transform:none;width:34px;height:34px;color:var(--deep);background:var(--paper);border-color:var(--line);box-shadow:none}
+ .dexStep svg{width:19px;height:19px}
+ .modalHead:has(.dexSteps) #close{width:34px;height:34px}
+ .encounterTop .ownBtn{font-size:11px;padding:6px}
+ .modal .encounterTop h3{font-size:14px}
+ .baseStats .statsHeading{font-size:14px;gap:5px}
+ .baseStats .statsHeading:lang(es){font-size:12px}
+ .baseStats[open] .statsHeading:lang(es) small{display:none}
+}
+@media(max-width:355px){
+ .dexStep,.modalHead:has(.dexSteps) #close{height:31px;width:31px}
+ .modalHead:has(.dexSteps),.dexSteps{gap:4px}
+ .encounterTop .ownBtn{max-width:58%}
+ details.baseStats{padding-inline:9px}
+ .baseStats .statsHeading{font-size:13px}
+}
