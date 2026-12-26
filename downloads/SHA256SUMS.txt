@@ -1,0 +1,3 @@
+f3e650e853fc17a2e449f1467a57461a59ef2c8365baa90ad0988d5e1f0d49f6  PokeBonk-Pocket-Chrome-Edge.zip
+c55b37bcffeba669009bc5a58213d884d6a4a388cbeecc52d13ba0ab181f253a  PokeBonk-Pocket.user.js
+cad6fe20e9f8b9e0b23ae65a5f2517aa575e4b0f0fb883aa53cdd8e2326c38cd  PokeBonk-Pocket-Firefox-Android-unsigned.zip

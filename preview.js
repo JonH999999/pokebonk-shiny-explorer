@@ -172,7 +172,9 @@ function selected(m=state.map,f=state.floor){
    .sort((a,b)=>compareForms(a.form,b.form)).map(row=>row.root);
 }
 const navItems=()=>[['home','sparkles',t('shinyDex')],['route','route',t('routes')],['info','book-open',t('guide')]];
-const navHTML=()=>navItems().map(([a,i,label])=>`<button data-action="${a}" class="${a==='home'?'active':''}">${icon(i)}${label}</button>`).join('');
+const pluginURL=()=>`./plugin.html?lang=${state.language}`;
+const navHTML=()=>navItems().map(([a,i,label])=>`<button data-action="${a}" class="${a==='home'?'active':''}">${icon(i)}${label}</button>`).join('')+
+ `<a class="pluginEntry" href="${pluginURL()}" title="${t('pluginGet')}">${icon('download')}${t('pluginNav')}</a>`;
 const darkDevice=matchMedia('(prefers-color-scheme: dark)');
 const monitor='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 17v3M8 20.5h8"/></svg>';
 function themeButtons(){
@@ -713,6 +715,7 @@ const actions={
    <p>${t('tapGuide')} ${t('quickStatus')}</p>
    <p class="muted">${t('recentInfo')}</p>
    <h3>${t('syncing')}</h3>
+   <p><b>${t('pluginReady')}</b> ${t('pluginGuide')}</p>
    <p>${t('syncInstructions')}</p>
    <p class="muted">${t('thisPreviewUsesATemporary')}</p>
    <button class="infoLink creditLink" data-action="credits">${icon('library')}${t('creditInfo')}${icon('chevron-right')}</button></div>`)},
@@ -824,8 +827,16 @@ PBLegend.configure({
  onPick:id=>{detail(db.species[id],Object.keys(PB_LEGENDS).map(Number));sheet.scrollTop=0}
 });
 setArt();render();
-const hasSyncFragment=location.hash.startsWith('#sync=');
+const hasPluginSync=location.hash==='#plugin-sync';
+const hasSyncFragment=hasPluginSync||location.hash.startsWith('#sync=');
 PBSync.init({species:db.species,historyKey,get:()=>({normal,classic,recent:captureOrder}),
+ pluginURL,t,
+ pluginSync(){
+   if(sheet.open)sheet.close();
+   firstWelcome();
+   if(creditDialog.open)creditDialog.addEventListener('close',PBSync.open,{once:true});
+   else PBSync.open();
+ },
  replace(data){
    normal=new Set(data.normal);classic=new Set(data.classic);
    captureOrder=data.recent?{normal:new Set(data.recent.normal),classic:new Set(data.recent.classic)}:readOrder();
@@ -836,9 +847,11 @@ PBSync.init({species:db.species,historyKey,get:()=>({normal,classic,recent:captu
  read(){this.replace({normal:readMarks('normal'),classic:readMarks('classic')})}
 });
 const query=new URLSearchParams(location.search),legend=Number(query.get('legend'));
-if(query.has('sync')&&!query.get('sync')&&$('syncNotice').hidden)PBSync.open();
-else if(query.get('view')==='routes')hints(query.get('variant')==='classic');
-else if(db.species[Number(query.get('dex'))])detail(db.species[Number(query.get('dex'))]);
-else if(PB_LEGENDS[legend])detail(db.species[legend]);
-else if(query.has('legends'))PBLegend.open(query.get('legends'));
-else if(!hasSyncFragment&&!query.has('sync'))firstWelcome();
+if(!hasPluginSync){
+ if(query.has('sync')&&!query.get('sync')&&$('syncNotice').hidden)PBSync.open();
+ else if(query.get('view')==='routes')hints(query.get('variant')==='classic');
+ else if(db.species[Number(query.get('dex'))])detail(db.species[Number(query.get('dex'))]);
+ else if(PB_LEGENDS[legend])detail(db.species[legend]);
+ else if(query.has('legends'))PBLegend.open(query.get('legends'));
+ else if(!hasSyncFragment&&!query.has('sync'))firstWelcome();
+}

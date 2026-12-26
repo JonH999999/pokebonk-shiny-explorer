@@ -36,6 +36,12 @@ body:has(#syncDialog[open]){overflow:hidden}
 #syncDialog .pbs-share{border-top:1px solid var(--sl);margin:19px 0 4px;padding-top:14px}
 #syncDialog .pbs-totals{justify-content:space-between;flex-wrap:wrap;gap:3px 10px}
 #syncDialog #syncSizes,#syncDialog p{color:var(--sm);font-size:13px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+#syncDialog .pbs-plugin{border-radius:12px;padding:8px 13px 11px;margin-bottom:12px;border:1px solid var(--sl);background:var(--ss)}
+#syncDialog .pbs-plugin div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;line-height:1.3}
+#syncDialog .pbs-plugin a{display:inline-flex;align-items:center;gap:5px;font-size:13px;min-height:30px;color:var(--sa);font-weight:650;text-decoration:none}
+#syncDialog .pbs-plugin a:hover{text-decoration:underline}
+#syncDialog .pbs-plugin svg{width:15px;height:15px}
+#syncDialog .pbs-plugin p{margin-top:2px;text-wrap:balance}
 #syncDialog #syncActions{margin-top:11px}
 #syncDialog #syncActions button{flex:1;align-self:stretch;background:var(--ss);color:var(--sa);font-size:14px;border:1px solid var(--sl)}
 #syncDialog #syncActions button:hover,#syncDialog #syncMobile[aria-expanded=true]{border-color:var(--sa)}
@@ -55,7 +61,9 @@ body:has(#syncDialog[open]){overflow:hidden}
 @media(max-width:700px),(pointer:coarse) and (hover:none){
  #syncDialog .pbs-main,#syncDialog .pbs-desktop-tip,#syncDialog .pbs-desktop{display:none}
  #syncDialog .pbs-mobile-tip,#syncDialog .pbs-mobile{display:block}
- #syncDialog .pbs-mobile-tip{margin:0 0 12px;color:var(--sm)}
+ #syncDialog .pbs-mobile-tip{margin:0 0 10px;color:var(--sm);font-size:13px}
+ #syncDialog .pbs-plugin{padding:6px 10px 10px;margin-bottom:10px;font-size:13px}
+ #syncDialog .pbs-plugin a{font-size:12px}
  #syncDialog .pbs-shell{padding:0 16px 12px}
  #syncDialog .pbs-head h2{font-size:19px}
  #syncDialog #syncPaste,#syncDialog #syncLink{font-size:16px}

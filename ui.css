@@ -33,6 +33,9 @@ nav button:after{content:"";position:absolute;left:0;bottom:0;right:0;height:3px
 nav button.active,nav button:hover,.options button:hover,.pager button:hover{color:var(--accent)}
 nav button.active{font-weight:650}
 nav button.active:after,nav button:hover:after{transform:scaleX(1)}
+.pluginEntry{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:stretch;white-space:nowrap;color:var(--deep);font-size:14px;text-decoration:none;font-weight:650}
+.pluginEntry:hover{text-decoration:underline;text-underline-offset:4px}
+.pluginEntry:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .options{margin-left:auto;gap:17px}
 
 .languagePicker,.sortBox{position:relative;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -651,6 +654,7 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
 /* Direct navigation at every width. Only the small navigation row sticks on phones. */
 @media(max-width:1230px){
  .head{gap:22px}nav{gap:16px}nav button{font-size:13px;gap:4px}.options{gap:12px}
+ .pluginEntry{font-size:13px;gap:4px}
 }
 @media(max-width:1090px){nav button svg{display:none}}
 @media(max-width:980px){
@@ -661,6 +665,8 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
  nav{grid-area:2/1/3/3;gap:4px;justify-content:space-between}
  nav button{flex:auto;font-size:14px;min-height:40px}
  nav button svg{display:block;width:16px}
+ .pluginEntry{flex:auto;font-size:14px}
+ .pluginEntry svg{width:16px}
  .options:has(#themeToggle[aria-expanded=true]){z-index:6}
  header:has(#themeToggle[aria-expanded=true]),header:focus-within:has(.options :focus-visible){top:0}
 }
@@ -668,7 +674,7 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
  h1{margin-bottom:4px}
  #byline{margin-bottom:13px;font-size:12px;gap:8px}
  #byline span+span{padding-left:8px}
- nav button{font-size:13px}
+ nav button,.pluginEntry{font-size:13px}
 }
 @media(max-width:540px){
  #languageLabel{font-size:12px;gap:3px}
@@ -684,10 +690,10 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
 @media(max-width:400px){
  .head:lang(en) .brand b{display:none}
  #byline{font-size:10px}
- nav button{font-size:12px}
+ nav button,.pluginEntry{font-size:12px;gap:3px}
 }
 @media(max-width:360px){
- nav:lang(es) button{font-size:11px}
+ nav:lang(es) :is(button,.pluginEntry){font-size:11px}
  .line:lang(es) #count b{font-size:10px}
 }
 
@@ -806,7 +812,8 @@ footer button:hover,.infoLink:hover{text-decoration:underline}
  .bar .select select{max-width:none}
  .bar .select select:lang(es){font-size:12px}
 }
-@media(max-width:360px){nav button svg{width:14px}}
+@media(max-width:360px){nav :is(button,.pluginEntry) svg{width:14px}}
+@media(max-width:334px){nav button svg{display:none}}
 
 /* Battle previews and the League member's wardrobe */
 .battleInfo{min-width:0;flex:1}

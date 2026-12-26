@@ -1,0 +1,24 @@
+{
+  "product": "pokebonk-companion",
+  "version": "0.3.4",
+  "changes": {
+    "version": "0.3.4",
+    "zh": [
+      "「随身图鉴」更名为「收集助手」，保留原有显示偏好。",
+      "在设置里复制网页收藏码，可带回普通异色、经典家族和最近捕获顺序。",
+      "网页版新增下载和更新页，提供电脑包、手机安装指引、篡改猴版及历次更新记录。"
+    ],
+    "en": [
+      "Pocket Dex is now Collection Helper. Your display preferences stay the same.",
+      "Copy a web collection code in Setup to bring Shinies, Classic families and catch order to the atlas.",
+      "The atlas now hosts downloads, mobile instructions, userscript updates and release notes."
+    ],
+    "es": [
+      "La guía portátil ahora se llama Asistente de colección. Conserva tus ajustes de visualización.",
+      "Copia el código en Ajustes para llevar al atlas tus variocolores, familias clásicas y orden de captura.",
+      "El atlas ahora ofrece descargas, instrucciones para móviles, actualizaciones del script e historial."
+    ]
+  },
+  "desktopSha256": "f3e650e853fc17a2e449f1467a57461a59ef2c8365baa90ad0988d5e1f0d49f6",
+  "release": "https://jonh999999.github.io/pokebonk-shiny-explorer/plugin.html"
+}

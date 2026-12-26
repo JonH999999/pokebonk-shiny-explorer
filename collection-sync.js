@@ -107,9 +107,11 @@ function ingest(raw,hash=false){
 const codePattern=/^(?:v1\.[\w-]{0,66}\.[\w-]{0,66}|v2\.[\w-]{0,66}\.[\w-]{0,66}\.[\w-]{2,774}\.[\w-]{2,774})$/;
 function fromHash(){
  const m=location.hash.match(/^#sync=(.*)$/);
- if(!m)return;
+ const plugin=location.hash==='#plugin-sync'&&adapter.pluginSync;
+ if(!m&&!plugin)return;
  try{history.replaceState(history.state,'',location.pathname+location.search)}
  catch{try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{location.hash=''}}
+ if(plugin)return adapter.pluginSync();
  ingest(m[1],true);
 }
 function refresh(){
@@ -217,6 +219,10 @@ function open(){
  </section>
  <div class="pbs-desktop-tip">${local?t('在游戏页复制短码，回到图鉴按','Copy the code in the game, then return and press','Copia el código en el juego, vuelve a la guía y pulsa'):t('书签会自动打开图鉴。已复制短码可直接按','The bookmark opens this guide. Already copied a code? Press','El marcador abre la guía. Si ya copiaste el código, pulsa')} <kbd>${shortcut}</kbd></div>
  <div class="pbs-mobile-tip">${t('在电脑图鉴点「复制短码」，发到手机后复制。','Tap “Copy code” in the desktop guide, send it to your phone and copy it.','En la guía del ordenador, pulsa «Copiar código». Envíalo al móvil y cópialo allí.')}</div>
+ ${adapter.pluginURL?`<section class="pbs-plugin">
+   <div><b>${adapter.t('pluginReady')}</b><a href="${adapter.pluginURL()}">${window.ICONS.download}${adapter.t('pluginGet')}</a></div>
+   <p>${adapter.t('pluginSync')}</p>
+ </section>`:''}
  <textarea id="syncPaste" rows="2" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="${t('在这里粘贴收藏短码，粘贴后自动同步','Paste your collection code here to sync instantly','Pega aquí el código para sincronizar tu colección')}" aria-label="${t('粘贴收藏短码','Paste collection code','Pegar código de colección')}" aria-describedby="syncMsg"></textarea>
  <button type="button" id="syncApply">${icon('paste')}<span id="syncApplyLabel"></span></button>
  <div id="syncMsg" role="status"></div>

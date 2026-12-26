@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>PokéBonk · 收集助手</title>
+<link rel="icon" href="downloads/assistant-icon.png">
+<link rel="stylesheet" href="plugin.css">
+<script src="icons.js" defer></script>
+<script src="downloads/versions.js" defer></script>
+<script src="plugin.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand home" href="./"><img alt="" width="29" height="29" src="poke-ball.png"><b>Poké<span>Bonk</span></b></a>
+ <a id="back" class="home" href="./"></a>
+ <div class="options"><button id="theme" type="button"></button><label id="globe"><select id="lang" aria-label="Language"><option value="zh">中文</option><option value="en">EN</option><option value="es">ES</option></select></label></div>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div class="intro">
+   <div class="tag"><span id="kind"></span><b id="version"></b></div>
+   <h1><img src="downloads/assistant-icon.png" width="58" height="58" alt=""><span id="name"></span></h1>
+   <p id="pitch"></p>
+   <div id="platforms" role="group"></div>
+   <div class="actions"><a class="button" id="get"></a><a class="guide" href="#steps" id="how"></a></div>
+   <p id="compat"></p>
+  </div>
+  <button type="button" id="preview"><img id="shot" alt="" width="392" height="640"><span id="previewText"></span></button>
+ </section>
+ <aside class="sync"><i id="syncIcon"></i><div><b id="syncTitle"></b><p id="syncSteps"></p></div><a id="sync" href="./#plugin-sync"></a></aside>
+ <div class="below">
+  <section id="steps"><h2 id="instructions"></h2><ol id="list"></ol><div class="upgrade"><b id="upgradeTitle"></b><p id="upgradeHelp"></p></div>
+   <details id="experimental"><summary id="testTitle"></summary><p id="testBody"></p><a id="ff" download></a></details>
+  </section>
+  <section class="release"><h2 id="newTitle"></h2><div id="updates"></div><a id="verify" href="downloads/SHA256SUMS.txt" download></a></section>
+ </div>
+ <footer><p id="notice"></p><b>Jon H　·　CNPO</b></footer>
+</main>
+<dialog id="zoom"><form method="dialog"><button id="close"></button></form><img id="large" alt="" width="392" height="640"></dialog>
+</body>
+</html>
